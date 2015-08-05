@@ -104,6 +104,8 @@ won't get our custom toString... but oh well! we could at least
 provide it for them to call, I suppose, under a different name than
 `toString`)
 
+Adriaan "we'll likely have to name mangle toString in the interface and override in the class"
+
 ## plan of action
 
 ### background on phases
