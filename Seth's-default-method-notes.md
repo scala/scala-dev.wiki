@@ -72,15 +72,23 @@ is known, which happens when the trait gets mixed into a class.
 
 currently this is done by adding super accessor methods to the
 implementation class, so e.g. if you compile
+
     trait T1 { def x = 3 }
     trait T2 extends T1 { override def x = super.x + 1 }
+
 in T2 we see:
     public abstract int T2$$super$x();
+
 and in T2$class we see:
+
     invokeinterface ...  // InterfaceMethod T2.T2$$super$x:()I
+
 so then if we compile:
+
     class C extends T2
+
 in C we see:
+
     public int $line4$$read$T2$$super$x();
          0: aload_0
          1: invokestatic  #15                 // Method T1$class.x:(LT1;)I
