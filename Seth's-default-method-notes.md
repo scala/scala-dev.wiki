@@ -98,21 +98,34 @@ since the implementation class is being eliminated, in the body
 of C.T2$$super$x we must replace `invokestatic ... T1$class.x`
 with `invokespecial T1.x`
 
+in looking to see what Dotty does, I found this bug https://github.com/lampepfl/dotty/issues/756
+that we should add to our own arsenal of test cases
+
 ## lesser issues
 
 ### support specialization
 
 ### toString
 
-the JVM doesn't allow us to supply default implementations of methods
-defined on Object, e.g. toString.  so we'll have to wait until we
-actually concretize a class that extends FunctionN to add a toString
-implementation.  (if somebody implements FunctionN from Java, they
-won't get our custom toString... but oh well! we could at least
-provide it for them to call, I suppose, under a different name than
-`toString`)
+Java doesn't allow default default implementations of methods
+defined on Object, e.g. toString.
 
-Adriaan "we'll likely have to name mangle toString in the interface and override in the class"
+presumably that's a Java limitation and not a JVM limitation, though?
+if it's a JVM limitation then (as Adriaan said) "we'll likely have to
+name mangle toString in the interface and override in the class"
+
+the reason for the limitation in Java is that something defined in a class
+always takes precedence over a default method, so the default method
+would never be used.
+
+assuming the JVM doesn't prohibit it, that still leaves us free to
+generate the default method, it just won't be called unless we generate
+a forwarder that explicitly calls it, at the time we compile a class
+that mixes in the trait. that's fine, we can do that.
+
+(if somebody implements the trait from Java, they'll miss out.
+do we care? should we make the code in the method callable somehow
+for them, under a different name than `toString` I guess?)
 
 ## plan of action
 
