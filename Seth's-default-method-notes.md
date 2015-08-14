@@ -111,6 +111,8 @@ Java doesn't allow default default implementations of methods
 defined on Object, e.g. toString.
 
 presumably that's a Java limitation and not a JVM limitation, though?
+(I wrote down that Martin tried it and found the JVM didn't care, but
+we should double check that.)
 if it's a JVM limitation then (as Adriaan said) "we'll likely have to
 name mangle toString in the interface and override in the class"
 
