@@ -8,6 +8,7 @@ Target date:
 - [ ] Close the milestone
 - [ ] Triage scala/bug and scala/scala-dev tickets that target [version]
 - [ ] Check PRs assigned to the milestone, also check WIP
+- [ ] Check merged PRs for the next milestone in this branch, and assign them to this milestone.
 - [ ] Check module versioning
 - [ ] Merge in older release branch
 
