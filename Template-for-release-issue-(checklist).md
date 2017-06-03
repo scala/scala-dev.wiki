@@ -11,6 +11,7 @@ Target date:
 - [ ] Check merged PRs for the next milestone in this branch, and assign them to this milestone.
 - [ ] Check module versioning
 - [ ] Merge in older release branch
+- [ ] On major release, bump PickleFormat version
 
 ### Release notes
 - [ ] PRs with release-notes label must have excellent title & description (title will be pasted literally in release note bullet list)
