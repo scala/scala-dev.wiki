@@ -9,7 +9,7 @@ Target date:
 - [ ] Triage scala/bug and scala/scala-dev tickets that target [version]
 - [ ] Check PRs assigned to the milestone, also check WIP
 - [ ] Check merged PRs for the next milestone in this branch, and assign them to this milestone.
-- [ ] Check module versioning
+- [ ] Check module versioning (is everything in versions.properties up to date?)
 - [ ] Merge in older release branch
 - [ ] On major release, bump PickleFormat version
 
@@ -18,7 +18,7 @@ Target date:
 - [ ] Draft release notes (to be published once GitHub tag is pushed)
   - https://github.com/scala/scala/releases/edit/v[version]
 - [ ] Summarize release notes and submit to https://github.com/typesafehub/techhub-blog
-- [ ] Prepare PR to https://github.com/scala/scala-lang/ (using scala/make-release-notes)
+- [ ] Prepare PR to https://github.com/scala/scala-lang/ (using scala/make-release-notes which requires a staged release and a pushed tag)
   - `documentation/api.md`
   - `download/index.md`
   - `_config.yml` (update devscalaversion or scalaversion)
@@ -42,7 +42,7 @@ Target date:
 ### Point of no return
 - [ ] Push scala/scala tag: `git push https://github.com/scala/scala.git v[version]`
 - [ ] Push scala/scala-dist tag: `git push https://github.com/scala/scala-dist.git v[version]`
-- [ ] Promote staging repos: `st_stagingRepoPromote [scala-repo]`, `st_stagingRepoPromote [modules-repo]`
+- [ ] Promote staging repo: `st_stagingRepoPromote [scala-repo]` (and possibly `st_stagingRepoPromote [modules-repo]` for older branches; as of 2.13.x everything is in a single repo)
 
 ### Check availability
 - [ ] Check release on sonatype: https://oss.sonatype.org/content/repositories/releases/org/scala-lang/scala-compiler/
