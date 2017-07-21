@@ -41,7 +41,6 @@ Target date:
 
 ### Point of no return
 - [ ] Push scala/scala tag: `git push https://github.com/scala/scala.git v[version]`
-- [ ] Before the next nightly, advance HEAD on scala/scala past the tag. Otherwise, the nightly build will re-stage the release **and** overwrite the distribution archives on S3. TODO: should we disable this?
 - [ ] Push scala/scala-dist tag: `git push https://github.com/scala/scala-dist.git v[version]`
 - [ ] Promote staging repos: `st_stagingRepoPromote [scala-repo]`, `st_stagingRepoPromote [modules-repo]`
 
