@@ -35,7 +35,7 @@ Target date:
   - [ ] Create tag locally: `git tag -s -m "Scala [version]" v[version] [sha]`, 
   - [ ] Note the scala/scala-dist@NNNNNN commit built by package-unix job (on jenkins page): 
   - [ ] Create tag locally: `git tag -s -m "Scala [version]" v[version] [sha]`, 
-  - [ ] Staging repo to be promoted after tag is cut (see log of the boostrap job): orgscala-lang-NNNN
+  - [ ] Staging repo to be promoted after tag is cut (see log of the bootstrap job): orgscala-lang-NNNN
 - [ ] Sanity check jar/pom in https://oss.sonatype.org/content/repositories/staging/org/scala-lang/scala-compiler/2.N.M/ (and a module)
 - [ ] Announce release is staged at https://oss.sonatype.org/content/repositories/staging/ on https://contributors.scala-lang.org/c/announcements
 
